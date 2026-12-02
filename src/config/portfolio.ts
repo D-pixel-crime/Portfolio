@@ -34,6 +34,7 @@ export interface PortfolioLinks {
   github: string;
   linkedin: string;
   resumeUrl: string;
+  photoUrl: string;
   substack: string;
   projects: Record<ProjectItem["id"], string>;
   profiles: Record<AchievementItem["id"], string>;
@@ -57,7 +58,6 @@ export interface PortfolioConfig {
   navItems: { label: string; href: string }[];
   projects: ProjectItem[];
   about: {
-    summary: string;
     skills: SkillGroup[];
   };
   experience: ExperienceItem[];
@@ -99,6 +99,7 @@ export const portfolioConfig: PortfolioConfig = {
     github: "https://github.com/D-pixel-crime",
     linkedin: "https://www.linkedin.com/in/deepak-kumar-pal",
     resumeUrl: "https://drive.google.com/file/d/1VgvWULXQfmissLO0vvWnRe0scD-_OHMF/view?usp=sharing",
+    photoUrl: "/Photo.jpeg",
     substack: "https://dpkpal.substack.com/",
     projects: {
       pulse: "https://github.com/D-pixel-crime/Pulse",
@@ -159,24 +160,18 @@ export const portfolioConfig: PortfolioConfig = {
     },
   ],
   about: {
-    summary:
-      "I'm a B.Tech IT student at IIITM Gwalior graduating in June 2027. I spend most of my time building backend services, digging into systems programming, and experimenting with retrieval-based AI tools.",
     skills: [
       {
-        label: "Languages",
-        items: ["C++", "Go", "Python", "JavaScript", "SQL"],
+        label: "Code & Interfaces",
+        items: ["C++", "Go", "Python", "JavaScript", "React", "Next.js", "Tailwind CSS"],
       },
       {
-        label: "Web & APIs",
-        items: ["Node.js", "Express", "REST APIs", "React", "Next.js", "Tailwind CSS"],
+        label: "Servers & Storage",
+        items: ["Node.js", "Express.js", "Gin", "REST APIs", "SQL", "PostgreSQL", "MongoDB", "Amazon SQS"],
       },
       {
-        label: "Data & Cloud",
-        items: ["MongoDB", "AWS", "Git", "GitHub"],
-      },
-      {
-        label: "Focus Areas",
-        items: ["Distributed Systems", "RAG", "Vector Search"],
+        label: "Cloud, Tooling & AI",
+        items: ["AWS", "Docker", "Git", "GitHub", "RAG", "Vector Search"],
       },
     ],
   },
