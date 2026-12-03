@@ -3,6 +3,7 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   align?: "row" | "stack";
+  className?: string;
 }
 
 export function SectionHeading({
@@ -10,11 +11,14 @@ export function SectionHeading({
   title,
   description,
   align = "row",
+  className,
 }: SectionHeadingProps) {
-  const layoutClass =
+  const defaultMargin = align === "stack" ? "mb-8" : "mb-10 sm:mb-12";
+  const layoutClass = `${className ?? defaultMargin} flex flex-col ${
     align === "stack"
-      ? "mb-8 flex flex-col gap-3"
-      : "mb-10 sm:mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between";
+      ? "gap-3"
+      : "gap-4 sm:flex-row sm:items-end sm:justify-between"
+  }`;
 
   return (
     <div className={layoutClass}>

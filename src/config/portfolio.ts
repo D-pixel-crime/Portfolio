@@ -238,7 +238,7 @@ export const portfolioConfig: PortfolioConfig = {
   },
   writing: {
     platform: "Substack",
-    title: "Technical Writing",
+    title: "Technical Blogs/Writing",
     description:
       "Long-form engineering notes and articles exploring software architecture, backend systems, and problem solving.",
   },
