@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #101419;
-  --bg-surface: #151a21;
-  --bg-surface-elevated: #1a2029;
-  --border-subtle: rgba(242, 244, 247, 0.08);
-  --border-strong: rgba(242, 244, 247, 0.16);
-  --text-primary: #f2f4f7;
-  --text-secondary: #9aa4b2;
-  --text-muted: #6b7584;
-  --accent: #a3e635;
-  --accent-hover: #b6f053;
-  --accent-ink: #0d1116;
-  --accent-tint: rgba(163, 230, 53, 0.08);
-  --accent-border: rgba(163, 230, 53, 0.25);
+  --bg-canvas: #f4f1ea;
+  --bg-surface: #ece7dd;
+  --bg-surface-elevated: #e5dfd3;
+  --border-subtle: #d8d3c9;
+  --border-strong: #c2bcb0;
+  --text-primary: #252620;
+  --text-secondary: #4e4e47;
+  --text-muted: #77766f;
+  --accent: #a15c43;
+  --accent-hover: #894a34;
+  --accent-ink: #faf8f4;
+  --accent-tint: rgba(161, 92, 67, 0.08);
+  --accent-border: rgba(161, 92, 67, 0.28);
 }
 
 @theme inline {
@@ -30,15 +30,16 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-tint: var(--accent-tint);
   --color-accent-border: var(--accent-border);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -46,14 +47,8 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
-}
-
-/* Subtle architectural grid texture for editorial sections */
-.bg-engineering-grid {
-  background-image:
-    linear-gradient(to right, rgba(242, 244, 247, 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(242, 244, 247, 0.028) 1px, transparent 1px);
-  background-size: 48px 48px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Accessible high-contrast focus indicator */
@@ -63,7 +58,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(163, 230, 53, 0.22);
+  background-color: rgba(161, 92, 67, 0.16);
   color: var(--text-primary);
 }
 

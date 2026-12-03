@@ -1,30 +1,33 @@
 interface SectionHeadingProps {
-  index: string;
   label: string;
   title: string;
   description?: string;
+  align?: "row" | "stack";
 }
 
 export function SectionHeading({
-  index,
   label,
   title,
   description,
+  align = "row",
 }: SectionHeadingProps) {
+  const layoutClass =
+    align === "stack"
+      ? "mb-8 flex flex-col gap-3"
+      : "mb-10 sm:mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between";
+
   return (
-    <div className="mb-10 sm:mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className={layoutClass}>
       <div className="space-y-2.5">
-        <p className="font-mono text-xs tracking-[0.14em] uppercase text-ink-muted">
-          <span className="text-accent">{index}</span>
-          <span className="mx-2 text-border-strong">/</span>
+        <p className="text-xs font-medium tracking-[0.14em] uppercase text-accent">
           {label}
         </p>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-ink">
+        <h2 className="font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[2.25rem] sm:leading-[1.14]">
           {title}
         </h2>
       </div>
       {description ? (
-        <p className="max-w-md text-sm sm:text-[15px] leading-relaxed text-ink-secondary">
+        <p className="max-w-sm text-[15px] leading-relaxed text-ink-secondary">
           {description}
         </p>
       ) : null}

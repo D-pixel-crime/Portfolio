@@ -4,7 +4,6 @@ import {
 } from "@/config/portfolio";
 import { Container } from "@/components/ui/Container";
 import { ArrowUpRightIcon, DownloadIcon } from "@/components/ui/Icons";
-import { Tag } from "@/components/ui/Tag";
 
 const TARGET_ROLES = [
   "Software Development/Engineering",
@@ -17,44 +16,44 @@ export function ContactFooter() {
   const externalProfiles = getConfiguredSocialLinks();
 
   return (
-    <footer id="contact" className="py-16 sm:py-24">
+    <footer id="contact" className="pt-20 pb-12 sm:pt-28 sm:pb-16">
       <Container>
-        <div className="rounded-lg border border-border-subtle bg-surface p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="min-w-0 flex-1">
-              <p className="font-mono text-xs tracking-[0.14em] uppercase text-ink-muted">
-                <span className="text-accent">07</span>
-                <span className="mx-2 text-border-strong">/</span>
-                Contact
-              </p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink sm:text-3xl">
-                Open to Internships &amp; Full-Time Roles
-              </h2>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-medium tracking-[0.14em] uppercase text-accent">
+              Contact
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-normal leading-[1.12] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.65rem]">
+              Open to Internships &amp; Full-Time Roles
+            </h2>
 
-              <div
-                aria-label="Target engineering roles"
-                className="mt-4 flex flex-wrap gap-2"
-              >
-                {TARGET_ROLES.map((role) => (
-                  <Tag
-                    key={role}
-                    className="border-border-strong bg-canvas text-ink"
-                  >
-                    {role}
-                  </Tag>
-                ))}
-              </div>
+            <ul
+              aria-label="Target engineering roles"
+              className="mt-5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 text-sm font-medium text-ink"
+            >
+              {TARGET_ROLES.map((role, idx) => (
+                <li key={role} className="inline-flex items-baseline gap-2.5">
+                  <span>{role}</span>
+                  {idx < TARGET_ROLES.length - 1 ? (
+                    <span aria-hidden="true" className="text-border-strong">
+                      ·
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
 
-              <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink-secondary">
-                Reach out directly for internships, engineering roles, or technical discussions.
-              </p>
-            </div>
+            <p className="mt-4 max-w-lg text-[15px] leading-[1.7] text-ink-secondary">
+              Reach out directly for internships, engineering roles, or technical discussions.
+            </p>
+          </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-end">
+            <div className="flex flex-wrap items-center gap-3">
               {links.email ? (
                 <a
                   href={`mailto:${links.email}`}
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 font-mono text-xs font-semibold text-accent-ink transition-colors hover:bg-accent-hover"
+                  className="inline-flex items-center gap-2 rounded-[2px] bg-ink px-5 py-3 font-mono text-xs font-medium text-canvas transition-colors hover:bg-accent"
                 >
                   <span>{links.email}</span>
                   <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -66,7 +65,7 @@ export function ContactFooter() {
                   href={links.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-md border border-border-strong bg-canvas px-4 py-3 font-mono text-xs font-medium text-ink transition-colors hover:border-ink-muted"
+                  className="group inline-flex items-center gap-2 rounded-[2px] border border-border-strong px-4 py-3 text-xs font-medium text-ink transition-colors hover:border-ink"
                 >
                   <DownloadIcon className="h-3.5 w-3.5 text-accent" />
                   <span>Resume</span>
@@ -74,28 +73,28 @@ export function ContactFooter() {
                 </a>
               ) : null}
             </div>
-          </div>
 
-          {externalProfiles.length > 0 ? (
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-subtle pt-6">
-              {externalProfiles.map((profile) => (
-                <a
-                  key={profile.label}
-                  href={profile.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1 font-mono text-xs text-ink-secondary transition-colors hover:text-ink"
-                >
-                  <span>{profile.label}</span>
-                  <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              ))}
-            </div>
-          ) : null}
+            {externalProfiles.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {externalProfiles.map((profile) => (
+                  <a
+                    key={profile.label}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 text-sm text-ink-secondary transition-colors hover:text-accent"
+                  >
+                    <span>{profile.label}</span>
+                    <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 text-xs text-ink-muted sm:flex-row sm:items-center">
-          <p className="font-mono">
+        <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+          <p>
             {identity.name} · {identity.institution}
           </p>
           <p className="font-mono">

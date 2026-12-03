@@ -15,24 +15,23 @@ export function Achievements() {
       <Container>
         <div id="achievements-heading">
           <SectionHeading
-            index="05"
             label="Competitive Programming"
             title="Algorithms & Problem Solving"
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 divide-y divide-border-subtle border-y border-border-subtle md:grid-cols-3 md:divide-x md:divide-y-0">
           {achievements.map((item) => {
             const profileUrl = links.profiles[item.id];
 
             return (
               <div
                 key={item.id}
-                className="flex flex-col justify-between rounded-lg border border-border-subtle bg-surface p-5 transition-colors hover:border-border-strong"
+                className="flex flex-col justify-between py-7 md:px-8 md:py-9 first:md:pl-0 last:md:pr-0"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs tracking-[0.12em] uppercase text-ink-muted">
+                    <span className="text-xs font-medium tracking-[0.12em] uppercase text-ink-muted">
                       {item.platform}
                     </span>
                     {profileUrl ? (
@@ -48,15 +47,15 @@ export function Achievements() {
                     ) : null}
                   </div>
 
-                  <p className="mt-4 font-mono text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                  <p className="mt-5 font-serif text-4xl font-normal leading-none tracking-[-0.02em] text-ink sm:text-[2.75rem]">
                     {item.metric}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-accent">
+                  <p className="mt-2 text-sm font-medium text-accent">
                     {item.rank}
                   </p>
                 </div>
 
-                <p className="mt-4 border-t border-border-subtle pt-3.5 text-sm text-ink-secondary">
+                <p className="mt-5 text-sm leading-relaxed text-ink-secondary">
                   {item.detail}
                 </p>
               </div>

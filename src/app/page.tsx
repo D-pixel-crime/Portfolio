@@ -18,8 +18,8 @@ export default function Home() {
         <Education />
         <Experience />
         <ProjectsPreview />
-        <Achievements />
         <TechnicalWriting />
+        <Achievements />
       </main>
       <ContactFooter />
     </>

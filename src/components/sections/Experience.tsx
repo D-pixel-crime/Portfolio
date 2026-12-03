@@ -14,23 +14,27 @@ export function Experience() {
       <Container>
         <div id="experience-heading">
           <SectionHeading
-            index="03"
             label="Experience"
             title="Previous Roles"
           />
         </div>
 
-        <div className="divide-y divide-border-subtle border-y border-border-subtle">
+        <div className="relative ml-1.5 border-l border-border-strong pl-6 sm:pl-10 space-y-12 sm:space-y-14">
           {experience.map((item) => (
             <article
               key={`${item.company}-${item.period}`}
-              className="grid grid-cols-1 gap-6 py-8 md:grid-cols-12 md:gap-8"
+              className="relative grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-8"
             >
-              <div className="md:col-span-4">
-                <p className="font-mono text-xs tracking-[0.08em] uppercase text-accent">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[29px] sm:-left-[45px] top-2 h-2.5 w-2.5 rounded-full bg-accent ring-4 ring-canvas"
+              />
+
+              <div className="md:col-span-5">
+                <p className="font-mono text-xs tracking-[0.04em] text-accent">
                   {item.period}
                 </p>
-                <h3 className="mt-2 text-xl font-semibold tracking-[-0.015em] text-ink">
+                <h3 className="mt-1.5 font-serif text-2xl font-normal tracking-[-0.015em] text-ink">
                   {item.company}
                 </h3>
                 <p className="mt-1 text-sm text-ink-secondary">
@@ -38,16 +42,18 @@ export function Experience() {
                 </p>
               </div>
 
-              <ul className="space-y-2.5 md:col-span-8">
+              <ul className="space-y-2.5 md:col-span-7">
                 {item.highlights.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-3 text-[15px] leading-relaxed text-ink-secondary"
+                    className="flex items-start gap-3 text-[15px] leading-[1.68] text-ink-secondary"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-xs bg-ink-muted"
-                    />
+                      className="select-none text-ink-muted"
+                    >
+                      —
+                    </span>
                     <span>{point}</span>
                   </li>
                 ))}

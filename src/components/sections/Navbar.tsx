@@ -13,22 +13,22 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <a
             href="#"
-            className="group inline-flex items-baseline gap-2.5 text-ink transition-colors hover:text-accent"
+            className="group inline-flex items-baseline gap-3 text-ink transition-colors"
           >
-            <span className="font-mono text-sm font-semibold tracking-tight">
+            <span className="font-serif text-xl font-medium tracking-tight text-ink">
               dkp<span className="text-accent">.</span>
             </span>
-            <span className="hidden text-sm font-medium tracking-tight text-ink-secondary transition-colors group-hover:text-ink sm:inline">
+            <span className="hidden text-sm text-ink-muted transition-colors group-hover:text-ink sm:inline">
               {portfolioConfig.identity.name}
             </span>
           </a>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
             {portfolioConfig.navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm text-ink-secondary transition-colors hover:text-ink"
+                className="text-sm text-ink-secondary transition-colors hover:text-accent"
               >
                 {item.label}
               </a>
@@ -41,7 +41,7 @@ export function Navbar() {
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded border border-border-subtle bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center text-ink-secondary transition-colors hover:text-ink md:hidden"
           >
             <svg
               viewBox="0 0 18 18"
@@ -76,13 +76,13 @@ export function Navbar() {
           className="border-t border-border-subtle bg-canvas md:hidden"
         >
           <Container className="py-4">
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col divide-y divide-border-subtle/70">
               {portfolioConfig.navItems.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded px-2 py-2.5 text-sm text-ink-secondary transition-colors hover:bg-surface hover:text-ink"
+                    className="block py-3 text-sm text-ink-secondary transition-colors hover:text-accent"
                   >
                     {item.label}
                   </a>
